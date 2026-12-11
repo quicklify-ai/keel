@@ -1,0 +1,14 @@
+{
+  "name": "Open Inquiry Constitution",
+  "version": "v0.1",
+  "source": "https://github.com/open-inquiry/open-inquiry-constitution",
+  "commit": "a9f90137d0059f9c23240a1f0d3fbce2902b1b37",
+  "commitDate": "2026-09-18T13:58:38Z",
+  "fetched": "2026-12-11",
+  "license": "MIT",
+  "files": {
+    "constitution": "CONSTITUTION.md",
+    "howto": "HOWTO.md",
+    "license": "LICENSE"
+  }
+}
