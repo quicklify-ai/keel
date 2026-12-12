@@ -29,3 +29,9 @@ Each read fetches the document from its fixed public main-branch URL. Keel does 
 Reads require access to GitHub and have a 10-second upstream timeout. An unavailable, empty or invalid response produces an error; it is never silently replaced with an older document. Listing references only returns the catalog and does not establish that an upstream source is reachable.
 
 The documents retain their upstream ownership, maturity and reuse terms. Keel serves reference material; it does not validate the protocols or enforce their guidance.
+
+## License and contributions
+
+Keel's original source code and technical documentation are licensed under the [MIT License](LICENSE). Quicklify branding and separately identified third-party material are excluded from that grant; see [LICENSING.md](LICENSING.md) for the exact scope and upstream reference terms.
+
+Contributors retain their rights and submit contributions under the applicable project license. See [CONTRIBUTING.md](CONTRIBUTING.md).
