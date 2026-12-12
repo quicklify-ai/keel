@@ -147,7 +147,7 @@ function Home() {
       <header className="site-header">
         <div className="shell header-inner">
           <div className="brand-group">
-            <a className="brand" href="https://quicklify.ai/" aria-label="Quicklify home">
+            <a className="brand" href="https://quicklify.ai/" target="_blank" rel="noopener" aria-label="Quicklify home">
               <span className="brand-icon">
                 <img src="/q-mark.svg" alt="" width="38" height="38" />
               </span>
@@ -230,7 +230,7 @@ function Home() {
                   <h3>{doc.name}</h3>
                   <p>{doc.description}</p>
                   <div className="source-row">
-                    <a className="text-link" href={doc.source}>
+                    <a className="text-link" href={doc.source} target="_blank" rel="noopener">
                       Read on GitHub <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                     <span>Markdown &amp; JSON</span>
@@ -373,7 +373,7 @@ function Home() {
                         <div>
                           <dt>Source</dt>
                           <dd>
-                            <a href={result.source}>{result.source}</a>
+                            <a href={result.source} target="_blank" rel="noopener">{result.source}</a>
                           </dd>
                         </div>
                         <div>
@@ -416,16 +416,16 @@ function Home() {
           </div>
           <div className="footer-main">
             <div>
-              <a className="footer-wordmark" href="https://quicklify.ai/">
+              <a className="footer-wordmark" href="https://quicklify.ai/" target="_blank" rel="noopener">
                 Quicklify<span>.</span>
               </a>
               <p>Useful AI. Thoughtfully managed.</p>
             </div>
             <nav className="footer-nav" aria-label="Footer navigation">
-              <a href="https://quicklify.ai/research/">Research</a>
-              <a href="https://quicklify.ai/about/">About</a>
-              <a href="https://quicklify.ai/contact/">Contact</a>
-              <a href="https://quicklify.ai/privacy/">Privacy</a>
+              <a href="https://quicklify.ai/research/" target="_blank" rel="noopener">Research</a>
+              <a href="https://quicklify.ai/about/" target="_blank" rel="noopener">About</a>
+              <a href="https://quicklify.ai/contact/" target="_blank" rel="noopener">Contact</a>
+              <a href="https://quicklify.ai/privacy/" target="_blank" rel="noopener">Privacy</a>
             </nav>
           </div>
           <div className="footer-bottom">
