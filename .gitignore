@@ -1,7 +1,10 @@
 node_modules
 .tanstack
 .vercel
-.grok
+.grok/*
+!.grok/app-env.json
+.netlify/
+dist/
 artifacts
 screenshots
 *.zip

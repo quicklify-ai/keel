@@ -1,0 +1,12 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111; color: #fff; }
+.page { max-width: 36rem; margin: auto; padding: 2rem 1.25rem; }
+.powered { color: #ccc; font-size: .875rem; }
+.powered-brand, .glass, .add-label { font-weight: 650; }
+.content { margin-top: 3rem; }
+h1 { line-height: 1.1; }
+.step { line-height: 1.6; }
+.desktop-open { color: #ffcd2a; }
+.content-desktop, .device-desktop .content, .step-ios27, .loc-ipad,
+.device-tablet .loc-phone, .ios-27-plus .step-ios-legacy { display: none; }
+.device-desktop .content-desktop, .ios-27-plus .step-ios27 { display: block; }
+.device-tablet .loc-ipad { display: inline; }
