@@ -2,7 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Keel";
+const APP_NAME = "Keel by Quicklify — Design and Inquiry over MCP";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -10,17 +10,15 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
-      { name: "description", content: "Read the Intentional Design Protocol and Open Inquiry Constitution through one reference MCP server." },
-      { name: "theme-color", content: "#f3efe6" },
+      {
+        name: "description",
+        content:
+          "Keel by Quicklify serves the current Intentional Design Protocol and Open Inquiry Constitution through one read-only MCP endpoint.",
+      },
+      { name: "theme-color", content: "#ffcd2a" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,480;0,6..72,560;0,6..72,650;1,6..72,480&display=swap",
-      },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },

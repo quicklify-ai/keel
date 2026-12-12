@@ -2,32 +2,32 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
 import { protocols } from "./catalog";
-import idp from "./upstream/PROTOCOL.md?raw";
-import oic from "./upstream/oic/CONSTITUTION.md?raw";
-
-const markdown = { idp, oic };
+import { readProtocol } from "./references";
 
 export async function serveMcp(request: Request) {
   const server = new McpServer(
-    { name: "Keel", version: "0.2.0" },
+    { name: "Keel", version: "0.3.0" },
     {
       instructions:
-        "Read the two pinned reference documents as MCP resources or with list_protocols and read_protocol.",
+        "Read the current upstream reference documents as MCP resources or with list_protocols and read_protocol. JSON reads include source, retrieval time and content identity. A failed read returns an error, never an older stored copy.",
     },
   );
 
   for (const protocol of protocols) {
-    const body = markdown[protocol.id];
-    const record = JSON.stringify({ ...protocol, markdown: body }, null, 2);
-    for (const [uri, mimeType, text] of [
-      [protocol.uri, "application/json", record],
-      [protocol.markdownUri, "text/markdown", body],
+    for (const [uri, mimeType] of [
+      [protocol.uri, "application/json"],
+      [protocol.markdownUri, "text/markdown"],
     ]) {
       server.registerResource(
         `${protocol.name} (${mimeType === "text/markdown" ? "Markdown" : "JSON"})`,
         uri,
         { mimeType, description: protocol.description },
-        () => ({ contents: [{ uri, mimeType, text }] }),
+        async () => {
+          const document = await readProtocol(protocol.id);
+          const text =
+            mimeType === "text/markdown" ? document.markdown : JSON.stringify(document, null, 2);
+          return { contents: [{ uri, mimeType, text }] };
+        },
       );
     }
   }
@@ -35,7 +35,8 @@ export async function serveMcp(request: Request) {
   server.registerTool(
     "list_protocols",
     {
-      description: "List both documents with their versions, pinned sources and resource URIs.",
+      description:
+        "List the two available references, their live upstream sources and resource URIs. This does not fetch the documents.",
       annotations: { readOnlyHint: true },
     },
     () => ({ content: [{ type: "text", text: JSON.stringify({ protocols }, null, 2) }] }),
@@ -44,26 +45,40 @@ export async function serveMcp(request: Request) {
   server.registerTool(
     "read_protocol",
     {
-      description: "Read a pinned document as Markdown, or as JSON with provenance.",
+      description:
+        "Fetch the current upstream document as Markdown, or as JSON with source, retrieval time and content hash.",
       inputSchema: {
         id: z.enum(["idp", "oic"]),
         format: z.enum(["json", "markdown"]).default("json"),
       },
       annotations: { readOnlyHint: true },
     },
-    ({ id, format }) => {
-      const protocol = protocols.find((item) => item.id === id)!;
-      const body = markdown[id];
-      const text =
-        format === "markdown" ? body : JSON.stringify({ ...protocol, markdown: body }, null, 2);
-      return { content: [{ type: "text", text }] };
+    async ({ id, format }) => {
+      try {
+        const document = await readProtocol(id);
+        const text = format === "markdown" ? document.markdown : JSON.stringify(document, null, 2);
+        return { content: [{ type: "text", text }] };
+      } catch (error) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text:
+                error instanceof Error ? error.message : "The current reference could not be read.",
+            },
+          ],
+        };
+      }
     },
   );
 
   const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
   await server.connect(transport);
   try {
-    return await transport.handleRequest(request);
+    const response = await transport.handleRequest(request);
+    response.headers.set("cache-control", "no-store");
+    return response;
   } finally {
     await server.close();
   }
