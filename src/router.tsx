@@ -1,7 +1,7 @@
 import { createRouter } from "@tanstack/react-router";
 import { AppErrorComponent } from "@/lib/error-component";
 import { previewPathRewrite } from "@/lib/preview-path-prefix";
-import { PlaneNotFound } from "@/components/plane/shell";
+import { Link } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
@@ -9,6 +9,11 @@ export function getRouter() {
     routeTree,
     rewrite: previewPathRewrite(),
     defaultErrorComponent: AppErrorComponent,
-    defaultNotFoundComponent: PlaneNotFound,
+    defaultNotFoundComponent: () => (
+      <main className="page-wrap intro">
+        <h1>Page not found</h1>
+        <Link to="/">Open Keel</Link>
+      </main>
+    ),
   });
 }

@@ -1,28 +1,20 @@
 # Keel
 
-A control plane that serves documents. It does not decide.
+A read-only reference MCP server for the Intentional Design Protocol and the Open Inquiry Constitution. The landing page at `/` shows both pinned sources, connection settings and a live read test.
 
-## What it serves
+## Run locally
 
-- **Intentional Design Protocol** (`idp`), 0.1.0-draft. Provisional, unvalidated. IDP-001 on 10 December 2026 was inconclusive. No license has been selected.
-- **Brief, review, attribution.** Plane contracts derived from that draft.
-- **Open Inquiry Constitution** (`oic`), v0.1. An upstream reference, not IDP, not ICP, not a score, and not binding. Pinned at commit `a9f90137d0059f9c23240a1f0d3fbce2902b1b37`. MIT.
+Use Node 22.12+ or Node 24 and run:
 
-ICP is not defined here and must not be inferred.
-
-## Wire
-
-- `GET /api/v1` — plane manifest
-- `GET /api/v1/protocols/:id` — a document. `?format=md` for markdown
-- `POST /api/v1/apply` — a brief in, an IDP directive out. Not an image
-- `POST /mcp` — the same documents over MCP
-- `GET /api/v1/kb` — the shelf. One server until the goal says otherwise
-
-The person filters four inputs (Claude, ChatGPT, Gemini, Grok) against their own goal. The plane does not score that.
-
-## Run
-
-```bash
-npm install
-npm run dev
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
+
+Open http://127.0.0.1:8080/. Configure a Streamable HTTP MCP client with `http://127.0.0.1:8080/mcp`. The server is stateless and takes no credentials.
+
+## Read the references
+
+Use `resources/list` and `resources/read`, or call `list_protocols` followed by `read_protocol` with an ID of `idp` or `oic`. The default JSON includes the Markdown and its pinned source. Request `format: "markdown"` to read the original text alone. Markdown resources use `keel://protocols/idp.md` and `keel://protocols/oic.md`.
+
+Keel bundles the two documents so reads work offline. IDP 0.1.0-draft is provisional and unvalidated, and its upstream has not selected a license. The Open Inquiry Constitution v0.1 is MIT licensed. Updating a reference requires updating its bundled Markdown and revision together.

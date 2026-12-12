@@ -15,7 +15,7 @@ export function AppErrorComponent({ error }: ErrorComponentProps) {
       <span className="text-mark" aria-hidden="true">
         <TriangleAlert className="size-10" strokeWidth={2} />
       </span>
-      <h1 className="font-display text-2xl font-medium">The plane stopped</h1>
+      <h1 className="font-display text-2xl font-medium">Keel could not load this page</h1>
       <p className="max-w-md text-sm break-words text-muted">{errorMessage(error)}</p>
     </main>
   );
