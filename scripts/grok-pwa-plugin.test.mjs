@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
   appNameFromHost,
-  createHeadInjector,
+  createHeadInjector as makeInjector,
   grokXCreatorHeadTags,
-  injectGrokPwaHead,
+  injectGrokPwaHead as injectHead,
   isDocumentPath,
   isInstallQuery,
   publicAppHost,
@@ -20,6 +20,11 @@ import {
 import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Template examples run in a workspace without Keel's own branding files.
+const emptyWorkspace = mkdtempSync(join(tmpdir(), "grok-head-test-"));
+const injectGrokPwaHead = (html, ctx) => injectHead(html, { cwd: emptyWorkspace, ...ctx });
+const createHeadInjector = (ctx) => makeInjector({ cwd: emptyWorkspace, ...ctx });
 
 test("injects before </head>", () => {
   const out = injectGrokPwaHead("<html><head><title>x</title></head><body></body></html>");
